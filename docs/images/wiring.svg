@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" font-family="Liberation Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="44" font-size="26" text-anchor="start" fill="#222" font-weight='bold'>Wiring: one cable carries the phone line and 5 V</text>
+<rect x="30" y="100" width="170" height="170" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="115.0" y="128" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>HT801 V2</text>
+<text x="115.0" y="150" font-size="14" text-anchor="middle" fill="#555">PHONE port</text>
+<rect x="30" y="290" width="170" height="150" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="115.0" y="318" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>5 V supply</text>
+<text x="115.0" y="340" font-size="14" text-anchor="middle" fill="#555">at least 1 A</text>
+<rect x="330" y="100" width="170" height="340" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="415.0" y="128" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>Junction box 1</text>
+<text x="415.0" y="150" font-size="14" text-anchor="middle" fill="#555">cabinet side</text>
+<rect x="700" y="100" width="170" height="340" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="785.0" y="128" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>Junction box 2</text>
+<text x="785.0" y="150" font-size="14" text-anchor="middle" fill="#555">phone side</text>
+<rect x="1070" y="100" width="190" height="340" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="1165.0" y="128" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>T65 plug</text>
+<text x="1165.0" y="150" font-size="14" text-anchor="middle" fill="#555">and its socket</text>
+<line x1="200" y1="170" x2="330" y2="170" stroke="#2e8b3d" stroke-width="6"/>
+<text x="265.0" y="161" font-size="14" text-anchor="middle" fill="#222">green</text>
+<line x1="200" y1="240" x2="330" y2="240" stroke="#d32f2f" stroke-width="6"/>
+<text x="265.0" y="231" font-size="14" text-anchor="middle" fill="#222">red</text>
+<line x1="200" y1="330" x2="330" y2="330" stroke="#e0a800" stroke-width="6"/>
+<text x="265.0" y="321" font-size="14" text-anchor="middle" fill="#222">yellow</text>
+<line x1="200" y1="400" x2="330" y2="400" stroke="#222" stroke-width="6"/>
+<text x="265.0" y="391" font-size="14" text-anchor="middle" fill="#222">black</text>
+<line x1="500" y1="170" x2="700" y2="170" stroke="#2e8b3d" stroke-width="6"/>
+<text x="600.0" y="161" font-size="14" text-anchor="middle" fill="#222">green</text>
+<line x1="500" y1="240" x2="700" y2="240" stroke="#d32f2f" stroke-width="6"/>
+<text x="600.0" y="231" font-size="14" text-anchor="middle" fill="#222">red</text>
+<line x1="500" y1="330" x2="700" y2="330" stroke="#e0a800" stroke-width="6"/>
+<text x="600.0" y="321" font-size="14" text-anchor="middle" fill="#222">yellow</text>
+<line x1="500" y1="400" x2="700" y2="400" stroke="#222" stroke-width="6"/>
+<text x="600.0" y="391" font-size="14" text-anchor="middle" fill="#222">black</text>
+<line x1="870" y1="170" x2="1070" y2="170" stroke="#2e8b3d" stroke-width="6"/>
+<text x="970.0" y="161" font-size="14" text-anchor="middle" fill="#222">green</text>
+<line x1="870" y1="240" x2="1070" y2="240" stroke="#d32f2f" stroke-width="6"/>
+<text x="970.0" y="231" font-size="14" text-anchor="middle" fill="#222">red</text>
+<line x1="870" y1="330" x2="1070" y2="330" stroke="#e0a800" stroke-width="6"/>
+<text x="970.0" y="321" font-size="14" text-anchor="middle" fill="#222">yellow</text>
+<line x1="870" y1="400" x2="1070" y2="400" stroke="#222" stroke-width="6"/>
+<text x="970.0" y="391" font-size="14" text-anchor="middle" fill="#222">black</text>
+<circle cx="330" cy="170" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="500" cy="170" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="415" y="175" font-size="14" text-anchor="middle" fill="#222">top left</text>
+<circle cx="330" cy="240" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="500" cy="240" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="415" y="245" font-size="14" text-anchor="middle" fill="#222">top right</text>
+<circle cx="330" cy="330" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="500" cy="330" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="415" y="335" font-size="14" text-anchor="middle" fill="#222">bottom right</text>
+<circle cx="330" cy="400" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="500" cy="400" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="415" y="405" font-size="14" text-anchor="middle" fill="#222">bottom left</text>
+<circle cx="700" cy="170" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="870" cy="170" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="785" y="175" font-size="14" text-anchor="middle" fill="#222">top left</text>
+<circle cx="700" cy="240" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="870" cy="240" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="785" y="245" font-size="14" text-anchor="middle" fill="#222">top right</text>
+<circle cx="700" cy="330" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="870" cy="330" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="785" y="335" font-size="14" text-anchor="middle" fill="#222">bottom right</text>
+<circle cx="700" cy="400" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<circle cx="870" cy="400" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="785" y="405" font-size="14" text-anchor="middle" fill="#222">bottom left</text>
+<circle cx="1070" cy="170" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1165" y="175" font-size="14" text-anchor="middle" fill="#222">a (top left)</text>
+<circle cx="1070" cy="240" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1165" y="245" font-size="14" text-anchor="middle" fill="#222">b (top right)</text>
+<circle cx="1070" cy="330" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1165" y="335" font-size="14" text-anchor="middle" fill="#222">EB (bottom right)</text>
+<circle cx="1070" cy="400" r="7" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1165" y="405" font-size="14" text-anchor="middle" fill="#222">⏚ (bottom left)</text>
+<line x1="1260" y1="170" x2="1420" y2="170" stroke="#d32f2f" stroke-width="6"/>
+<text x="1340.0" y="161" font-size="14" text-anchor="middle" fill="#222">red</text>
+<line x1="1260" y1="240" x2="1420" y2="240" stroke="#1f6fd0" stroke-width="6"/>
+<text x="1340.0" y="231" font-size="14" text-anchor="middle" fill="#222">blue</text>
+<line x1="1260" y1="330" x2="1420" y2="330" stroke="#e0a800" stroke-width="6"/>
+<text x="1340.0" y="321" font-size="14" text-anchor="middle" fill="#222">yellow</text>
+<line x1="1260" y1="400" x2="1420" y2="400" stroke="#2e8b3d" stroke-width="6"/>
+<text x="1340.0" y="391" font-size="14" text-anchor="middle" fill="#222">green</text>
+<text x="1340" y="125" font-size="15" text-anchor="middle" fill="#222" font-weight='bold'>T65 cord</text>
+<text x="600" y="470" font-size="15" text-anchor="middle" fill="#555">existing flat 4-core phone cable</text>
+<text x="1430" y="175" font-size="14" text-anchor="start" fill="#222" font-weight='bold'>line</text>
+<text x="1430" y="245" font-size="14" text-anchor="start" fill="#222" font-weight='bold'>line</text>
+<text x="1430" y="335" font-size="14" text-anchor="start" fill="#222" font-weight='bold'>+5 V</text>
+<text x="1430" y="405" font-size="14" text-anchor="start" fill="#222" font-weight='bold'>GND</text>
+<line x1="40" y1="500" x2="1460" y2="500" stroke="#ccd" stroke-width="2"/>
+<text x="40" y="535" font-size="22" text-anchor="start" fill="#222" font-weight='bold'>Inside the phone</text>
+<rect x="40" y="560" width="640" height="210" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="360.0" y="588" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>Terminal strip in the base</text>
+<circle cx="85" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="85" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>1</text>
+<circle cx="135" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="135" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>2</text>
+<circle cx="185" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="185" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>3</text>
+<circle cx="235" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="235" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>4</text>
+<circle cx="285" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="285" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>5</text>
+<circle cx="335" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="335" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>6</text>
+<circle cx="385" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="385" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>7</text>
+<circle cx="435" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="435" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>8</text>
+<circle cx="485" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="485" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>9</text>
+<circle cx="535" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="535" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>10</text>
+<circle cx="585" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="585" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>11</text>
+<circle cx="635" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="635" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>12</text>
+<path d="M185 662 Q210 625 235 662" fill="none" stroke="#777" stroke-width="5"/>
+<text x="255" y="632" font-size="14" text-anchor="start" fill="#222">bridge 3–4 (bell)</text>
+<line x1="85" y1="678" x2="85" y2="678" stroke="#d32f2f" stroke-width="6"/>
+<text x="85" y="735" font-size="15" text-anchor="middle" fill="#d32f2f" font-weight='bold'>red</text>
+<text x="185" y="735" font-size="15" text-anchor="middle" fill="#1f6fd0" font-weight='bold'>blue</text>
+<text x="135" y="735" font-size="13" text-anchor="middle" fill="#666">empty</text>
+<text x="460" y="755" font-size="14" text-anchor="middle" fill="#555">5–12: leave as they are</text>
+<rect x="720" y="560" width="330" height="210" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="885.0" y="588" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>Dial terminals on the PCB</text>
+<circle cx="770" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="770" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>Bl</text>
+<circle cx="840" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="840" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>Gn</text>
+<circle cx="930" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="930" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>Gl</text>
+<circle cx="1000" cy="670" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1000" y="696" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>Rd</text>
+<path d="M930 662 Q965 620 1000 662" fill="none" stroke="#777" stroke-width="5"/>
+<text x="965" y="740" font-size="14" text-anchor="middle" fill="#222">bridge (dial removed)</text>
+<text x="805" y="740" font-size="14" text-anchor="middle" fill="#666">empty</text>
+<rect x="1090" y="560" width="370" height="210" rx="10" fill="#f4f6f8" stroke="#667" stroke-width="2"/>
+<text x="1275.0" y="588" font-size="19" text-anchor="middle" fill="#222" font-weight='bold'>Display header</text>
+<circle cx="1190" cy="690" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1190" y="716" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>3V3</text>
+<circle cx="1275" cy="690" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1275" y="716" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>GND</text>
+<circle cx="1360" cy="690" r="8" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1360" y="716" font-size="14" text-anchor="middle" fill="#222" font-weight='bold'>VBUS</text>
+<line x1="1360" y1="682" x2="1360" y2="622" stroke="#e0a800" stroke-width="6"/>
+<line x1="1275" y1="682" x2="1275" y2="622" stroke="#2e8b3d" stroke-width="6"/>
+<text x="1375" y="615" font-size="14" text-anchor="middle" fill="#222">yellow +5 V</text>
+<text x="1260" y="615" font-size="14" text-anchor="middle" fill="#222">green GND</text>
+<text x="1190" y="745" font-size="13" text-anchor="middle" fill="#d32f2f" font-weight='bold'>never use</text>
+<text x="1275" y="765" font-size="13" text-anchor="middle" fill="#555">yellow and green go straight from cord to display</text>
+<text x="40" y="815" font-size="17" text-anchor="start" fill="#b3261e" font-weight='bold'>Colours change at the plug. In the flat cable green is the phone line; in the T65 cord green is GND of the 5 V.</text>
+<text x="40" y="845" font-size="17" text-anchor="start" fill="#222">The line carries about 48 V DC and more while ringing. It must never reach the 5 V wires: that destroys the display.</text>
+<text x="40" y="875" font-size="17" text-anchor="start" fill="#222">Never power the display from VBUS and USB-C at the same time.</text>
+</svg>

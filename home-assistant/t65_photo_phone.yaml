@@ -1,0 +1,144 @@
+# Home Assistant package for the T65 photo phone.
+#
+# Needs the VoIP Stack integration (https://github.com/n-IA-hane/esphome-intercom).
+# Save as /config/packages/t65_photo_phone.yaml, with this in configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+# You can also make the helpers in the UI and paste each automation in the YAML editor.
+#
+# Names used here, all created in VoIP Stack first (see docs/how-to.md, step 2):
+#   "Kid picks"    automation contact, extension 200; the HT801 calls it on off-hook
+#   "T65"          SIP account of the HT801; gives sensor.t65_call_state
+#   "Photo screen" SIP account without a phone; the display reads the phonebook with it
+
+input_boolean:
+  kid_phone_handset_up:
+    name: Kid phone handset up
+    icon: mdi:phone-in-talk
+
+input_number:
+  kid_phone_pick_time:
+    name: Kid phone pick time
+    min: 15
+    max: 300
+    step: 5
+    unit_of_measurement: s
+    icon: mdi:timer-outline
+
+script:
+  # For testing without the display: call this from a dashboard button while the handset is up.
+  kid_phone_pick:
+    alias: "Kid phone: pick a contact"
+    icon: mdi:account-voice
+    mode: single
+    fields:
+      contact:
+        name: Contact
+        description: Name as in the VoIP Stack phonebook
+        required: true
+        selector:
+          text:
+    sequence:
+      - event: kid_phone_pick
+        event_data:
+          contact: "{{ contact }}"
+
+automation:
+  - id: kid_phone_handset_up
+    alias: "Kid phone: handset up, pick on the screen"
+    description: >-
+      The HT801 calls "Kid picks" as soon as the handset is lifted. Home Assistant does not answer
+      but keeps the call ringing, turns the screen on and waits for a tap. Then it forwards the call.
+    mode: restart
+    triggers:
+      - trigger: voip_stack.call_received
+        options:
+          destination: "Kid picks"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.kid_phone_handset_up
+      # Takes control of the call without answering. It stays up while this automation runs.
+      - action: voip_stack.wait_unanswered
+        data:
+          duration: 1
+      - wait_for_trigger:
+          - trigger: event
+            event_type: esphome.kid_phone_pick
+            id: pick
+          - trigger: event
+            event_type: kid_phone_pick
+            id: pick
+          - trigger: state
+            entity_id: sensor.t65_call_state
+            to: idle
+            id: handset_down
+        # 0 or unknown (right after the helper is created) counts as 120 s
+        timeout: "{{ [states('input_number.kid_phone_pick_time') | int(120), 15] | max }}"
+        continue_on_timeout: true
+      - if:
+          - condition: template
+            value_template: "{{ wait.trigger is not none and wait.trigger.id == 'pick' }}"
+        then:
+          - action: voip_stack.forward
+            data:
+              destination: "{{ wait.trigger.event.data.contact }}"
+              on_failure: busy
+        else:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.kid_phone_handset_up
+
+  - id: kid_phone_handset_down
+    alias: "Kid phone: handset down, screen off"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: sensor.t65_call_state
+        to: idle
+    conditions:
+      - condition: state
+        entity_id: input_boolean.kid_phone_handset_up
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.kid_phone_handset_up
+
+  - id: kid_phone_known_callers_only
+    alias: "Kid phone: only known callers"
+    description: >-
+      Calls from outside only ring the T65 when the number is in the VoIP Stack phonebook.
+      Everyone else, anonymous callers included, goes to "Photo screen": an account without a phone,
+      so the caller hears that nobody can be reached. Never register a phone on that account.
+    mode: parallel
+    max: 10
+    triggers:
+      - trigger: voip_stack.route_requested
+        options:
+          ingress: trunk
+    actions:
+      - choose:
+          - conditions:
+              # Compares the last 9 digits, so 06..., +316... and 00316... are the same number.
+              # Is the phonebook empty (while starting up)? Then no name with the number = unknown.
+              - condition: template
+                value_template: >-
+                  {% set number = (trigger.call.caller_number or '') | string | regex_replace('[^0-9]', '') %}
+                  {% set r = state_attr('sensor.voip_phonebook', 'roster_json') %}
+                  {% set numbers = ((r | from_json) if r is string else (r or {})).get('contacts', [])
+                     | map(attribute='number') | map('string') | map('regex_replace', '[^0-9]', '')
+                     | select('search', '[0-9]{9}') | list %}
+                  {% if numbers %}
+                    {{ number | length < 9 or numbers | select('search', number[-9:] ~ '$') | list | count == 0 }}
+                  {% else %}
+                    {{ number == '' or trigger.call.caller == trigger.call.caller_number }}
+                  {% endif %}
+            sequence:
+              - action: voip_stack.select_inbound_destination
+                data:
+                  destination: "Photo screen"
+        default:
+          - action: voip_stack.select_inbound_destination
+            data:
+              destination: "T65"

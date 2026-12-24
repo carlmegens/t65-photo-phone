@@ -1,0 +1,671 @@
+# =============================================================================
+# Kid phone: round photo picker for an old rotary phone
+# Waveshare ESP32-S3-Touch-AMOLED-1.75, ESPHome + LVGL
+#
+# Needs picker.h, blank.png and components/ next to this file, and a secrets.yaml
+# (see secrets.example.yaml). Full guide: ../docs/how-to.md
+#
+# This screen only picks a contact. The calls themselves run on an old rotary
+# phone (PTT T65) behind a Grandstream HT801, through VoIP Stack in Home Assistant:
+#   1. The child lifts the handset. The HT801 calls the "Kid picks" extension (200)
+#      and Home Assistant turns on input_boolean.kid_phone_handset_up: screen on.
+#   2. The child swipes to a face and taps it (or the green button).
+#      The screen fires the event esphome.kid_phone_pick {contact: <name>}.
+#   3. A Home Assistant automation forwards the waiting call to that contact.
+#   4. Handset down: Home Assistant turns the boolean off and the screen goes black.
+# Incoming call on the phone (sensor.t65_call_state: ringing, direction incoming):
+# the screen shows the caller's photo (peer_name) in a blinking blue ring. Once
+# answered, the ring turns green and shows the call time.
+#
+# Contacts: the plain contacts of the VoIP Stack phonebook (sensor.voip_phonebook,
+# attribute roster_json), in that order, 12 at most. A new contact shows up without
+# reflashing. The photo is the one from Home Assistant (Contacts); a contact without a
+# photo gets a circle with its initial. New photos arrive by themselves.
+#
+# Audio: this phone does not use the board's own speaker and microphones anymore, but
+# my first version did, as a complete VoIP Stack phone. That code is still here, commented
+# out with "#AUDIO# ", including the amplifier pin (GPIO46). To enable it:
+#   1. Remove every "#AUDIO# " prefix: sed -i 's/^#AUDIO# \{0,1\}//' t65-photo-phone.yaml
+#   2. Set buffer_size to 100% in the lvgl section, or I2S runs out of DMA memory.
+#   3. To call straight from the board, use voip_stack.call in the pick_contact script
+#      instead of the Home Assistant event.
+#
+# Keep the logger at INFO: at DEBUG, ESPHome logs the whole phonebook with numbers.
+# =============================================================================
+
+substitutions:
+  name: t65-photo-phone
+  friendly_name: Photo Phone
+
+  # Address of Home Assistant on your network
+  ha_host: "192.168.1.10"
+  # SIP account in VoIP Stack that the screen uses to read the phonebook (read only).
+  # Its password is phonebook_password in secrets.yaml.
+  phonebook_username: "photo-screen"
+
+#AUDIO#   voip_calling_timeout: 120s
+#AUDIO#   firmware_features: [voip, directory, mwi, diagnostics]
+#AUDIO#   firmware_phone_has_ringtone: true
+#AUDIO#   firmware_maintenance_stop_inputs:
+#AUDIO#     - speaker.stop: ringtone_speaker
+#AUDIO#     - speaker.stop: ringtone_speaker_mix
+#AUDIO#
+#AUDIO#   # VoIP Stack sources
+#AUDIO#   ext_components_source: "github://n-IA-hane/esphome-intercom@main"
+#AUDIO#   voip_stack_components_source: "github://n-IA-hane/esphome-voip-stack@main"
+#AUDIO#   audio_stack_components_source: "github://n-IA-hane/esphome-audio-stack@main"
+#AUDIO#   esp_video_renderer_components_source: "github://n-IA-hane/esphome-video-renderer@main"
+#AUDIO#   esp_screenshot_components_source: "github://n-IA-hane/esphome-screenshot@main"
+#AUDIO#   runtime_controller_components_source: "github://n-IA-hane/esphome-runtime-controller@main"
+#AUDIO#   gmf_ai_audio_source: ""
+#AUDIO#   assets_base: "https://github.com/n-IA-hane/esphome-intercom/raw/main/"
+#AUDIO#
+#AUDIO#   voip_audio_codec: opus
+#AUDIO#   voip_tx_sample_rate: "16000"
+#AUDIO#   voip_rx_sample_rate: "48000"
+#AUDIO#   voip_tx_frame_ms: "20"
+#AUDIO#   voip_rx_frame_ms: "20"
+#AUDIO#
+#AUDIO#   # Audio pins of the Waveshare ESP32-S3-Touch-AMOLED-1.75
+#AUDIO#   i2s_mclk_pin: GPIO42
+#AUDIO#   i2s_bclk_pin: GPIO9
+#AUDIO#   i2s_lrclk_pin: GPIO45
+#AUDIO#   i2s_din_pin: GPIO10    # ES7210 -> ESP (microphones)
+#AUDIO#   i2s_dout_pin: GPIO8    # ESP -> ES8311 (speaker)
+#AUDIO#   codec_i2c_sda_pin: GPIO15
+#AUDIO#   codec_i2c_scl_pin: GPIO14
+#AUDIO#   speaker_enable_pin: GPIO46   # speaker amplifier
+#AUDIO#
+#AUDIO#   # The speaker sits close to the microphones. Distortion or echo? Try 6 or 0.
+#AUDIO#   mic_gain_db: "12.0"
+
+#AUDIO# packages:
+#AUDIO#   s3_base: github://n-IA-hane/esphome-intercom/packages/platform/esp32s3_base.yaml@main
+#AUDIO#   telephone: github://n-IA-hane/esphome-intercom/packages/features/voip/devices/waveshare-s3-phone.yaml@main
+#AUDIO#   diagnostics: github://n-IA-hane/esphome-intercom/packages/diagnostics/native.yaml@main
+#AUDIO#   status: github://n-IA-hane/esphome-intercom/packages/features/voip/no_status_light.yaml@main
+#AUDIO#   maintenance: github://n-IA-hane/esphome-intercom/packages/features/shared/standalone_phone_maintenance.yaml@main
+#AUDIO#   speaker_mute: github://n-IA-hane/esphome-intercom/packages/voip/speaker_mute.yaml@main
+#AUDIO#   audio_stack_controls: github://n-IA-hane/esphome-intercom/packages/esp_audio_stack/controls.yaml@main
+#AUDIO#   audio_stack_aec_controls: github://n-IA-hane/esphome-intercom/packages/esp_audio_stack/aec_controls.yaml@main
+#AUDIO#   speaker_power: github://n-IA-hane/esphome-intercom/packages/esp_audio_stack/speaker_power_switch.yaml@main
+#AUDIO#   playback_compatibility: github://n-IA-hane/esphome-intercom/packages/media_player/playback_compat.yaml@main
+
+esphome:
+  min_version: 2026.11.0
+  name: ${name}
+  friendly_name: ${friendly_name}
+  includes:
+    - picker.h
+  on_boot:
+    - lambda: |-
+        picker::ha_photos() = id(ha_photos_id);
+
+esp32:
+  flash_mode: dio
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    advanced:
+      compiler_optimization: PERF   # draws full-screen photos faster
+    sdkconfig_options:
+#AUDIO#       CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: y
+      CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG: y
+      CONFIG_ESP_CONSOLE_SECONDARY_NONE: y
+      # A short, quick flick glides on further (default 10; lower = further)
+      CONFIG_LV_INDEV_DEF_SCROLL_THROW: "5"
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [phone_client, contact_photos]
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: NONE
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+
+api:
+#AUDIO#   custom_services: true
+
+ota:
+  - platform: esphome
+
+safe_mode:
+
+json:
+
+button:
+  - platform: restart
+    name: Restart Screen
+    entity_category: config
+
+i2c:
+  - id: internal_i2c
+    sda: GPIO15
+    scl: GPIO14
+
+#AUDIO# # =============================================================================
+#AUDIO# # Audio: ES7210 microphones and ES8311 speaker on one TDM bus
+#AUDIO# # =============================================================================
+#AUDIO# preferences:
+#AUDIO#   flash_write_interval: 5min
+#AUDIO#
+#AUDIO# esp_audio_stack:
+#AUDIO#   i2s_lrclk_pin: ${i2s_lrclk_pin}
+#AUDIO#   i2s_bclk_pin: ${i2s_bclk_pin}
+#AUDIO#   i2s_mclk_pin: ${i2s_mclk_pin}
+#AUDIO#   i2s_din_pin: ${i2s_din_pin}
+#AUDIO#   i2s_dout_pin: ${i2s_dout_pin}
+#AUDIO#   sample_rate: 48000
+#AUDIO#   output_sample_rate: 16000
+#AUDIO#   bits_per_sample: 16
+#AUDIO#   slot_bit_width: 16
+#AUDIO#   correct_dc_offset: true
+#AUDIO#   processor_id: aec_processor
+#AUDIO#   master_volume_min_db: -30.0
+#AUDIO#   codec:
+#AUDIO#     i2c_id: internal_i2c
+#AUDIO#     input:
+#AUDIO#       type: es7210
+#AUDIO#       address: 64          # 0x40
+#AUDIO#       mic_selected: 15
+#AUDIO#       gain_db: ${mic_gain_db}
+#AUDIO#     output:
+#AUDIO#       type: es8311
+#AUDIO#       address: 24          # 0x18
+#AUDIO#       use_mclk: true
+#AUDIO#       no_dac_ref: true
+#AUDIO#   # Echo reference through the ES7210, as on other Waveshare boards. I never tuned the
+#AUDIO#   # echo cancellation. If it does not work, try tdm_ref_slot: 3 or use_tdm_reference: false.
+#AUDIO#   use_tdm_reference: true
+#AUDIO#   tdm_total_slots: 4
+#AUDIO#   tdm_mic_slot: 0
+#AUDIO#   tdm_ref_slot: 1
+#AUDIO#   buffers_in_psram: true
+#AUDIO#
+#AUDIO# esp_aec:
+#AUDIO#   id: aec_processor
+#AUDIO#   sample_rate: 16000
+#AUDIO#   filter_length: 4
+#AUDIO#   mode: voip_high_perf
+#AUDIO#
+#AUDIO# microphone:
+#AUDIO#   - platform: esp_audio_stack
+#AUDIO#     id: mic_main
+#AUDIO#
+#AUDIO# speaker:
+#AUDIO#   - platform: esp_audio_stack
+#AUDIO#     id: hw_speaker
+#AUDIO#     sample_rate: 48000
+#AUDIO#     bits_per_sample: 16
+#AUDIO#     timeout: 1s
+#AUDIO#   - platform: mixer
+#AUDIO#     id: audio_mixer
+#AUDIO#     output_speaker: hw_speaker
+#AUDIO#     num_channels: 1
+#AUDIO#     source_speakers:
+#AUDIO#       - id: voip_mixer_input
+#AUDIO#         timeout: 10s
+#AUDIO#         buffer_duration: 128ms
+#AUDIO#       - id: ringtone_speaker_mix
+#AUDIO#         timeout: 10s
+#AUDIO#         buffer_duration: 100ms
+#AUDIO#   - platform: resampler
+#AUDIO#     id: voip_speaker_input
+#AUDIO#     output_speaker: voip_mixer_input
+#AUDIO#     bits_per_sample: 16
+#AUDIO#     buffer_duration: 128ms
+#AUDIO#   - platform: resampler
+#AUDIO#     id: ringtone_speaker
+#AUDIO#     output_speaker: ringtone_speaker_mix
+#AUDIO#
+#AUDIO# # Speaker amplifier: directly on GPIO46 (the Audio Board uses an IO expander for this)
+#AUDIO# switch:
+#AUDIO#   - platform: gpio
+#AUDIO#     id: speaker_enable
+#AUDIO#     internal: true
+#AUDIO#     restore_mode: ALWAYS_OFF
+#AUDIO#     pin: ${speaker_enable_pin}
+#AUDIO#
+#AUDIO# external_components:
+#AUDIO#   - source: ${audio_stack_components_source}
+#AUDIO#     components:
+#AUDIO#       - esp_audio_stack
+#AUDIO#       - esp_aec
+
+# =============================================================================
+# What the screen reads from Home Assistant
+# =============================================================================
+# Photos: links from the VoIP Stack LDAP phonebook, pictures from Home Assistant itself.
+contact_photos:
+  id: ha_photos_id
+  host: ${ha_host}
+  username: ${phonebook_username}
+  password: !secret phonebook_password
+  on_update:
+    - script.execute: photos_changed
+
+binary_sensor:
+  - platform: homeassistant
+    id: handset_up
+    entity_id: input_boolean.kid_phone_handset_up
+    internal: true
+    on_state:
+      - script.execute: update_screen
+
+text_sensor:
+  - platform: homeassistant
+    id: t65_status            # idle, calling, ringing, in_call, held, offline
+    entity_id: sensor.t65_call_state
+    internal: true
+    on_value:
+      - script.execute: update_screen
+
+  - platform: homeassistant
+    id: t65_direction          # incoming / outgoing
+    entity_id: sensor.t65_call_state
+    attribute: direction
+    internal: true
+    on_value:
+      - script.execute: update_screen
+
+  - platform: homeassistant
+    id: t65_peer              # who is on the other end, e.g. "Anna mobile"
+    entity_id: sensor.t65_call_state
+    attribute: peer_name
+    internal: true
+    on_value:
+      - script.execute: update_screen
+
+  - platform: homeassistant
+    id: phonebook
+    entity_id: sensor.voip_phonebook
+    attribute: roster_json
+    internal: true
+    on_value:
+      - lambda: |-
+          std::vector<std::string> updated;
+          if (!picker::read_contacts(x, updated)) {
+            ESP_LOGW("picker", "Cannot read the phonebook, keeping the old list");
+            return;
+          }
+          // Also with the same names: the phonebook arrives again when a photo changes.
+          id(ha_photos_id).refresh(updated);
+          if (id(tiles_built) && updated == id(names))
+            return;
+          id(names) = updated;
+          id(build_picker).execute();
+          ESP_LOGI("picker", "%u contacts on screen", (unsigned) id(names).size());
+
+# =============================================================================
+# Display and touch
+# =============================================================================
+spi:
+  - id: display_qspi
+    type: quad
+    clk_pin: GPIO38
+    data_pins: [GPIO4, GPIO5, GPIO6, GPIO7]
+
+display:
+  - platform: mipi_spi
+    id: main_display
+    model: WAVESHARE-ESP32-S3-TOUCH-AMOLED-1.75
+    # The model defaults to a 10 MHz QSPI clock (~11 fps at most for a full screen).
+    # This panel runs stable at 80 MHz.
+    data_rate: 80MHz
+    # No psram_dma: it gave "Transmit failed - err 103" and half-drawn frames.
+    auto_clear_enabled: false
+    update_interval: never
+
+touchscreen:
+  - platform: cst9220          # also covers this board's CST9217
+    id: touch_panel
+    display: main_display
+    i2c_id: internal_i2c
+    interrupt_pin: GPIO11
+    reset_pin: GPIO40
+    transform:
+      mirror_x: true
+      mirror_y: true
+
+image:
+  # Never visible, see off_page. All real photos come from Home Assistant.
+  - platform: file
+    file: blank.png
+    id: blank_image
+    type: RGB565
+
+font:
+  # Initial for contacts without a photo (a font on the build machine; adjust the path)
+  - file: /usr/share/fonts/noto/NotoSans-Bold.ttf
+    id: letter_font
+    size: 170
+    bpp: 4
+    glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZ?"
+
+globals:
+  # 0 = off, 1 = picking, 2 = calling (the child picked someone), 3 = in a call,
+  # 4 = nothing picked for too long (black), 5 = incoming call ringing
+  - id: phone_state
+    type: int
+    initial_value: "0"
+  - id: shown_name   # name of the face now shown in the ring
+    type: std::string
+  - id: blink
+    type: bool
+    initial_value: "false"
+  - id: names           # contacts on screen, in order
+    type: std::vector<std::string>
+  - id: tiles_built
+    type: bool
+    initial_value: "false"
+  - id: tiles_outdated   # a new photo arrived while the child was picking
+    type: bool
+    initial_value: "false"
+  - id: first_row    # row of the first real contact in the tileview
+    type: int
+    initial_value: "0"
+  - id: picked
+    type: int
+    initial_value: "0"
+  - id: pick_started      # millis() when the picker opened (burn-in protection)
+    type: uint32_t
+    initial_value: "0"
+  - id: call_started   # millis() when the call started (for the call time)
+    type: uint32_t
+    initial_value: "0"
+
+lvgl:
+  id: lvgl_comp
+  displays: main_display
+  touchscreens: touch_panel
+  # 25% = strips in internal RAM: about 24 ms per frame instead of 34 ms at 100%.
+  # There is no TE line, so the strips leave a visible seam. With the screen mounted a
+  # quarter turn clockwise, that seam runs from top to bottom for the user, which is much
+  # harder to see. Only do this if the board does no audio: with VoIP on this same board,
+  # 25% leaves I2S without DMA memory. Use 100% (whole frame in PSRAM) in that case.
+  buffer_size: 25%
+  bg_color: 0x000000
+  pages:
+    # ---------------- off: fully black (AMOLED: pixels off) ------------------
+    - id: off_page
+      bg_color: 0x000000
+      widgets:
+        # Never visible. ESPHome only builds the LVGL widgets used in the config, and
+        # picker.h creates its images and labels at runtime.
+        - image:
+            src: blank_image
+            hidden: true
+        - label:
+            text: "A"
+            text_font: letter_font
+            hidden: true
+
+    # ---------------- pick: swipe between faces, tap = call ------------------
+    - id: pick_page
+      bg_color: 0x000000
+      widgets:
+        - tileview:
+            id: contact_tiles
+            # Only this band with the faces moves, so the rest of the screen does not
+            # have to be redrawn and sent while swiping.
+            # The screen is mounted a quarter turn clockwise: chip left = top for the user.
+            align: LEFT_MID
+            x: 52
+            width: 288
+            height: 466
+            bg_opa: TRANSP
+            scrollbar_mode: "OFF"
+            # picker::build_tiles creates the tiles once the phonebook arrives.
+            tiles: []
+            # Wrap-around: both ends hold a copy of the contact at the other end. Once
+            # the snap animation has finished and the copy is exactly in view, jump to
+            # the real contact without animation. (on_value already fires on release,
+            # halfway through the animation, and a jump there would cut the glide off.)
+            on_scroll_end:
+              - lambda: |-
+                  const int n = id(names).size();
+                  if (n < 2)
+                    return;
+                  const int y = lv_obj_get_scroll_y(id(contact_tiles));
+                  if (y >= -2 && y <= 2) {
+                    lv_tileview_set_tile_by_index(id(contact_tiles), 0, n, LV_ANIM_OFF);
+                  } else if (abs(y - (n + 1) * picker::SCREEN) <= 2) {
+                    lv_tileview_set_tile_by_index(id(contact_tiles), 0, 1, LV_ANIM_OFF);
+                  }
+        - button:
+            id: green_button
+            align: RIGHT_MID   # bottom for the user (screen is mounted rotated)
+            x: -24
+            width: 92
+            height: 92
+            radius: 46
+            bg_color: 0x22C55E
+            shadow_width: 0
+            widgets:
+              - label:
+                  align: CENTER
+                  text: ""
+                  text_font: montserrat_48
+                  text_color: 0xFFFFFF
+                  # Screen is mounted clockwise: turn the text back counterclockwise.
+                  transform_rotation: 270
+                  transform_pivot_x: 50%
+                  transform_pivot_y: 50%
+            on_click:
+              - lambda: |-
+                  const int n = id(names).size();
+                  if (n == 0)
+                    return;
+                  int row = (lv_obj_get_scroll_y(id(contact_tiles)) + picker::SCREEN / 2) / picker::SCREEN;
+                  id(pick_contact).execute(picker::row_to_contact(row, n));
+
+    # ---------------- calling / in a call: full-screen photo -----------------
+    - id: call_page
+      bg_color: 0x000000
+      widgets:
+        - obj:
+            id: face_box     # the scripts put the face here, 466 x 466
+            align: CENTER
+            width: 466
+            height: 466
+            bg_opa: TRANSP
+            border_width: 0
+            pad_all: 0
+            scrollbar_mode: "OFF"
+        # Colored ring along the edge of the round screen, on top of the photo:
+        # orange = calling, blinking blue = incoming, green = in a call.
+        - obj:
+            id: ring
+            align: CENTER
+            width: 466
+            height: 466
+            radius: 233
+            bg_opa: TRANSP
+            border_width: 14
+            border_color: 0xF59E0B
+            pad_all: 0
+            clickable: false
+            scrollbar_mode: "OFF"
+        # Call time: only visible during a call
+        - label:
+            id: call_time
+            hidden: true
+            align: RIGHT_MID   # bottom for the user (screen is mounted rotated)
+            x: -24
+            transform_rotation: 270
+            transform_pivot_x: 50%
+            transform_pivot_y: 50%
+            text: "0:00"
+            text_font: montserrat_28
+            text_color: 0xFFFFFF
+            bg_color: 0x000000
+            bg_opa: 60%
+            radius: 16
+            pad_left: 14
+            pad_right: 14
+            pad_top: 2
+            pad_bottom: 2
+
+script:
+  # Puts the faces in the picker, with the photos available now.
+  - id: build_picker
+    then:
+      - lambda: |-
+          lv_event_cb_t on_tap = [](lv_event_t *e) {
+            id(pick_contact).execute((int) reinterpret_cast<intptr_t>(lv_event_get_user_data(e)));
+          };
+          id(first_row) = picker::build_tiles(id(contact_tiles), id(names), id(letter_font)->get_lv_font(), on_tap);
+          id(tiles_built) = true;
+          id(tiles_outdated) = false;
+          id(ha_photos_id).cleanup();   // the previous photos are no longer on screen
+
+  # New photos arrived. Do not rebuild under the child's finger: wait until the screen turns off.
+  - id: photos_changed
+    then:
+      - lambda: |-
+          if (!id(tiles_built))
+            return;
+          if (id(phone_state) == 1)
+            id(tiles_outdated) = true;
+          else
+            id(build_picker).execute();
+
+  # The child taps contact i: show the face in the ring and let Home Assistant connect.
+  - id: pick_contact
+    parameters:
+      i: int
+    then:
+      - if:
+          condition:
+            lambda: return id(phone_state) == 1 && i >= 0 && i < (int) id(names).size();
+          then:
+            - lambda: |-
+                id(picked) = i;
+                id(phone_state) = 2;
+                id(shown_name) = id(names)[i];
+                picker::show_face(id(face_box), id(names)[i], id(names), id(letter_font)->get_lv_font());
+                ESP_LOGI("picker", "Picked: %s", id(names)[i].c_str());
+            - lvgl.widget.update:
+                id: ring
+                border_color: 0xF59E0B
+            - lvgl.widget.hide: call_time
+            - lvgl.page.show: call_page
+            - homeassistant.event:
+                event: esphome.kid_phone_pick
+                data:
+                  contact: !lambda return id(names)[i];
+
+  # Decides what is on screen, from the handset (Home Assistant) and the phone state.
+  # Runs on every change of handset_up, t65_status, t65_direction and t65_peer.
+  - id: update_screen
+    then:
+      - lambda: |-
+          const bool lifted = id(handset_up).has_state() && id(handset_up).state;
+          const std::string &s = id(t65_status).state;
+          const bool incoming = id(t65_direction).state == "incoming";
+          const bool is_ringing = incoming && s == "ringing";
+          const bool active_call = s == "in_call" || s == "held";
+          const int previous = id(phone_state);
+          const bool was_off = previous == 0 || previous == 4;
+          int updated = previous;
+          if (is_ringing && was_off)
+            updated = 5;                    // someone is calling
+          else if (active_call && (previous == 2 || previous == 5 || (incoming && was_off)))
+            updated = 3;                    // answered
+          else if (lifted && previous == 0 && !is_ringing)
+            updated = 1;                    // handset lifted to pick someone
+          else if (!lifted && !is_ringing && !active_call)
+            updated = 0;                    // all done
+
+          // Incoming call: show the caller's face (also if the name arrives after the
+          // state, or changes while it is still ringing).
+          const bool show_caller = updated == 5 || (updated == 3 && (previous == 5 || was_off));
+          const std::string &peer = id(t65_peer).state;
+          if (show_caller && (updated != previous || peer != id(shown_name))) {
+            id(shown_name) = peer;
+            picker::show_face(id(face_box), peer, id(names), id(letter_font)->get_lv_font());
+            ESP_LOGI("picker", "Incoming call: %s", peer.c_str());
+          }
+          if (updated == previous)
+            return;
+          id(phone_state) = updated;
+          auto *lv = id(lvgl_comp);
+          switch (updated) {
+            case 0:
+              lv_obj_set_hidden(id(call_time), true);
+              lv->show_page(id(off_page)->index, LV_SCREEN_LOAD_ANIM_NONE, 0);
+              if (id(tiles_outdated))
+                id(build_picker).execute();
+              break;
+            case 1:
+              id(pick_started) = millis();
+              if (id(tiles_built))
+                lv_tileview_set_tile_by_index(id(contact_tiles), 0, id(first_row), LV_ANIM_OFF);  // a row, see build_tiles
+              lv->show_page(id(pick_page)->index, LV_SCREEN_LOAD_ANIM_NONE, 0);
+              break;
+            case 3:
+              id(call_started) = millis();
+              lv_obj_set_style_border_color(id(ring), lv_color_hex(0x22C55E), 0);
+              lv_label_set_text(id(call_time), "0:00");
+              lv_obj_set_hidden(id(call_time), false);
+              lv->show_page(id(call_page)->index, LV_SCREEN_LOAD_ANIM_NONE, 0);
+              break;
+            case 5:
+              lv_obj_set_style_border_color(id(ring), lv_color_hex(0x3B82F6), 0);
+              lv_obj_set_hidden(id(call_time), true);
+              lv->show_page(id(call_page)->index, LV_SCREEN_LOAD_ANIM_NONE, 0);
+              break;
+          }
+
+interval:
+  - interval: 1s
+    then:
+      # Drawing statistics (log only, and only while something moves)
+      - lambda: picker::log_stats();
+      # Update the call time (m:ss, after an hour h:mm:ss)
+      - if:
+          condition:
+            lambda: return id(phone_state) == 3;
+          then:
+            - lvgl.label.update:
+                id: call_time
+                text: !lambda |-
+                  uint32_t s = (millis() - id(call_started)) / 1000;
+                  char buf[16];
+                  if (s >= 3600) {
+                    snprintf(buf, sizeof(buf), "%u:%02u:%02u", (unsigned) (s / 3600), (unsigned) (s / 60 % 60), (unsigned) (s % 60));
+                  } else {
+                    snprintf(buf, sizeof(buf), "%u:%02u", (unsigned) (s / 60), (unsigned) (s % 60));
+                  }
+                  return std::string(buf);
+      # Incoming call: blink the ring blue
+      - if:
+          condition:
+            lambda: return id(phone_state) == 5;
+          then:
+            - lambda: |-
+                id(blink) = !id(blink);
+                lv_obj_set_style_border_color(id(ring), lv_color_hex(id(blink) ? 0x1E3A8A : 0x3B82F6), 0);
+      # Against burn-in: if the picker is on for 6 minutes without a choice (Home Assistant
+      # allows 5 minutes at most), go black until the handset is lifted again.
+      - if:
+          condition:
+            lambda: return id(phone_state) == 1 && millis() - id(pick_started) > 360000;
+          then:
+            - lambda: |-
+                id(phone_state) = 4;
+                ESP_LOGW("picker", "Picker open too long without a choice, screen off");
+            - lvgl.page.show: off_page

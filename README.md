@@ -1,0 +1,59 @@
+# T65 photo phone
+
+An old Dutch rotary phone (PTT T65) that a small child can use alone. The dial is replaced by a round
+touch screen with faces. Lift the handset, swipe to a face, tap it, and the phone calls that person.
+Incoming calls ring the original bell and show the caller's photo.
+
+![Green T65 with the display in place of the dial](docs/images/00-ring-in-phone.jpg)
+
+**Start here: [the complete how-to](docs/how-to.md).**
+
+## How it works
+
+```mermaid
+flowchart LR
+  T65[T65 phone] -- phone line --> HT[Grandstream HT801 V2]
+  HT -- SIP --> HA[Home Assistant<br>VoIP Stack]
+  HA -- SIP trunk --> OUT[Outside phone numbers]
+  SCR[Round display<br>in the T65] <-- Wi-Fi --> HA
+```
+
+The display only picks a contact. The sound goes through the original handset.
+
+1. Handset up: the HT801 calls the extension "Kid picks". Home Assistant turns the display on.
+2. The child taps a face. The display tells Home Assistant which contact that is.
+3. Home Assistant forwards the waiting call to that contact.
+4. Handset down: the display turns black.
+
+New contacts and photos come from Home Assistant. They appear on the display without reflashing.
+
+## What is in here
+
+| Folder | Contents |
+| --- | --- |
+| [`docs/`](docs/how-to.md) | How-to, [parts list](docs/parts.md) and [wiring](docs/wiring.md) |
+| [`firmware/`](firmware/) | ESPHome configuration and components for the display |
+| [`home-assistant/`](home-assistant/) | Helpers, script and automations |
+| [`cad/`](cad/README.md) | 3D models (STEP and 3MF), source script and print settings |
+
+## Status (24 December 2026)
+
+| Part | Status |
+| --- | --- |
+| Calling in and out with the T65, picking on the display | Works |
+| Contact photos from Home Assistant | Works |
+| Bell with the 3–4 bridge | Works on the brown test phone |
+| Firmware in this repo | Compiles; it is a cleaned-up version of the running one and has not been flashed itself |
+| Ring and display in the green phone | An earlier print of the ring fits |
+| Current ring, with room for both flex cables | Still printing, not fitted yet |
+| Heat-set inserts and final screwing | Not done yet |
+| 5 V through the original cord | Wired in the test phone, not measured yet |
+| "Whole house" intercom tile | Built, not tried with a real recording |
+
+## Credits
+
+Calls run on [VoIP Stack](https://github.com/n-IA-hane/esphome-intercom) by n-IA-hane. `phone_client`,
+`ldap_protocol.*` and `photo_http.h` in `firmware/components/` are unmodified files from that project's
+v2026.12.2 release, under the MIT licence in
+[`LICENSE-n-IA-hane`](firmware/components/LICENSE-n-IA-hane).
+The rest of this repository has no licence yet.
