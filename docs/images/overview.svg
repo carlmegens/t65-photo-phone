@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" font-family="Liberation Sans, Arial, sans-serif">
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#33413a"/></marker><marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fd0"/></marker></defs>
+<rect width="1200" height="1000" rx="28" fill="#f3f1ea"/>
+<path d="M150 440 L430 440 Q462 440 470 475 L512 800 Q516 845 470 845 L110 845 Q64 845 68 800 L110 475 Q118 440 150 440z" fill="#2c8a3f"/>
+<path d="M172 440 L172 395 L408 395 L408 440z" fill="#1f6b30"/>
+<path d="M50 420 Q40 330 130 322 Q290 296 450 322 Q540 330 530 420 Q526 440 500 440 L430 440 Q412 440 408 418 Q404 396 380 394 Q290 384 200 394 Q176 396 172 418 Q168 440 150 440 L80 440 Q54 440 50 420z" fill="#2c8a3f" stroke="#1f6b30" stroke-width="4"/>
+<circle cx="290" cy="645" r="150" fill="#1f6b30"/>
+<circle cx="349.0" cy="542.8" r="21" fill="#185627"/>
+<circle cx="298.8" cy="527.3" r="21" fill="#185627"/>
+<circle cx="246.9" cy="535.1" r="21" fill="#185627"/>
+<circle cx="203.6" cy="564.7" r="21" fill="#185627"/>
+<circle cx="177.3" cy="610.1" r="21" fill="#185627"/>
+<circle cx="173.3" cy="662.4" r="21" fill="#185627"/>
+<circle cx="192.4" cy="711.3" r="21" fill="#185627"/>
+<circle cx="230.8" cy="747.1" r="21" fill="#185627"/>
+<circle cx="280.9" cy="762.7" r="21" fill="#185627"/>
+<circle cx="332.9" cy="754.9" r="21" fill="#185627"/>
+<circle cx="290" cy="645" r="88" fill="#0b0d0c"/><clipPath id="f"><circle cx="290" cy="633" r="56"/></clipPath><g clip-path="url(#f)"><rect x="200" y="560" width="180" height="180" fill="#9cc9ee"/><circle cx="290" cy="621" r="23" fill="#f0c9a0"/><ellipse cx="290" cy="685" rx="44" ry="36" fill="#e2703a"/></g><circle cx="290" cy="709" r="14" fill="#22c55e"/>
+<circle cx="456" cy="800" r="16" fill="#111"/>
+<text x="290" y="905" font-size="38" fill="#1f2a24" text-anchor="middle" font-weight='bold'>T65 phone</text>
+<text x="290" y="948" font-size="30" fill="#55615a" text-anchor="middle">with round display</text>
+<text x="600" y="82" font-size="46" fill="#1f2a24" text-anchor="middle" font-weight='bold'>Two paths: sound and picking</text>
+<rect x="720" y="170" width="430" height="150" rx="20" fill="#fff" stroke="#c9cdc4" stroke-width="3"/>
+<text x="935" y="239.0" font-size="38" fill="#1f2a24" text-anchor="middle" font-weight='bold'>Grandstream HT801</text>
+<text x="935" y="283.0" font-size="30" fill="#55615a" text-anchor="middle">phone line to SIP</text>
+<rect x="720" y="500" width="430" height="150" rx="20" fill="#fff" stroke="#c9cdc4" stroke-width="3"/>
+<text x="935" y="569.0" font-size="38" fill="#1f2a24" text-anchor="middle" font-weight='bold'>Home Assistant</text>
+<text x="935" y="613.0" font-size="30" fill="#55615a" text-anchor="middle">with VoIP Stack</text>
+<rect x="720" y="790" width="430" height="150" rx="20" fill="#fff" stroke="#c9cdc4" stroke-width="3"/>
+<text x="935" y="859.0" font-size="38" fill="#1f2a24" text-anchor="middle" font-weight='bold'>Phone numbers</text>
+<text x="935" y="903.0" font-size="30" fill="#55615a" text-anchor="middle">family and friends</text>
+<path d="M290 296 L290 245 L706 245" stroke="#33413a" stroke-width="8" fill="none" marker-start="url(#m)" marker-end="url(#m)"/><path d="M935 334 L935 486" stroke="#33413a" stroke-width="8" fill="none" marker-start="url(#m)" marker-end="url(#m)"/><path d="M935 664 L935 776" stroke="#33413a" stroke-width="8" fill="none" marker-start="url(#m)" marker-end="url(#m)"/>
+<path d="M392 610 L500 598" stroke="#f3f1ea" stroke-width="30" stroke-linecap="round"/>
+<path d="M394 610 L706 575" stroke="#1f6fd0" stroke-width="8" stroke-dasharray="20 14" fill="none" marker-start="url(#w)" marker-end="url(#w)"/>
+<text x="500" y="222" font-size="32" fill="#33413a" text-anchor="middle" font-weight='bold'>sound: phone line</text>
+<text x="958" y="422" font-size="32" fill="#33413a" text-anchor="start" font-weight='bold'>SIP</text>
+<text x="958" y="732" font-size="32" fill="#33413a" text-anchor="start" font-weight='bold'>SIP trunk</text>
+<text x="615" y="510" font-size="32" fill="#1f6fd0" text-anchor="middle" font-weight='bold'>Wi-Fi:</text>
+<text x="615" y="548" font-size="32" fill="#1f6fd0" text-anchor="middle" font-weight='bold'>who to call</text>
+</svg>

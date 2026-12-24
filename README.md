@@ -10,13 +10,7 @@ Incoming calls ring the original bell and show the caller's photo.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  T65[T65 phone] -- phone line --> HT[Grandstream HT801 V2]
-  HT -- SIP --> HA[Home Assistant<br>VoIP Stack]
-  HA -- SIP trunk --> OUT[Outside phone numbers]
-  SCR[Round display<br>in the T65] <-- Wi-Fi --> HA
-```
+![The handset is connected through the HT801 to Home Assistant, which calls phone numbers through a SIP trunk. The display tells Home Assistant over Wi-Fi who to call.](docs/images/overview.png)
 
 The display only picks a contact. The sound goes through the original handset.
 
