@@ -41,7 +41,7 @@ New contacts and photos come from Home Assistant. They appear on the display wit
 | Bell with the 3–4 bridge | Works on the brown test phone |
 | Firmware in this repo | Compiles; it is a cleaned-up version of the running one and has not been flashed itself |
 | Current ring, with room for both flex cables | Printed, and the display sits in it in the green phone |
-| Heat-set inserts and final screwing | Not checked yet |
+| Heat-set inserts and final screwing | Works in the green phone, with the sizes in the [parts list](docs/parts.md#mechanical) |
 | 5 V through the original cord | **Not working yet**: 5.12 V at the header, but the display does not start. See [wiring](docs/wiring.md#display) |
 | "Whole house" intercom tile | Built, not tried with a real recording |
 
