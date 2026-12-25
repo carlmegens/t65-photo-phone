@@ -4,7 +4,9 @@ An old Dutch rotary phone (PTT T65) that a small child can use alone. The dial i
 touch screen with faces. Lift the handset, swipe to a face, tap it, and the phone calls that person.
 Incoming calls ring the original bell and show the caller's photo.
 
-![Green T65 with the display in place of the dial](docs/images/00-ring-in-phone.jpg)
+![The same green T65 before and after: first with its rotary dial, then with a round display showing a face and a green call button](docs/images/before-after.jpg)
+
+*Before and after. The picture on the display is a mock-up with a stock photo from Pexels.*
 
 **Start here: [the complete how-to](docs/how-to.md).**
 
