@@ -181,6 +181,10 @@ Print the parts as described in [3D parts](../cad/README.md).
 
 ## 7. Connect 5 V and close the phone
 
+> **Not working yet (25 December 2026).** In our phone the display did not start on VBUS and GND of the header,
+> although 5.12 V was measured there. The same board starts on USB-C. After this test it also shows two white lines
+> on the screen. The cause of both is unknown. See [wiring](wiring.md#display). Do not copy this step yet.
+
 1. Wire the junction boxes and the socket as in [wiring](wiring.md).
 2. Do the four [checks](wiring.md#checks-before-connecting-the-display). Connect the display only when you measure +5 V.
 3. Put the plastic sheet between the circuit board and the display. Keep the wires clear of the hook, bells and clapper.

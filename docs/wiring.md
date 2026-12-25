@@ -39,6 +39,10 @@ Label the socket. A normal phone does not belong in it, and this phone does not 
 
 ## Display
 
+> **Not working yet (25 December 2026).** In our phone the display did not start on VBUS and GND of the header,
+> although 5.12 V was measured there. The same board starts on USB-C. After this test it also shows two white lines
+> on the screen. The cause of both is unknown. Do not copy this part yet.
+
 | Cord | Display header |
 | --- | --- |
 | yellow | VBUS |

@@ -32,7 +32,7 @@ New contacts and photos come from Home Assistant. They appear on the display wit
 | [`home-assistant/`](home-assistant/) | Helpers, script and automations |
 | [`cad/`](cad/README.md) | 3D models (STEP and 3MF), source script and print settings |
 
-## Status (24 December 2026)
+## Status (25 December 2026)
 
 | Part | Status |
 | --- | --- |
@@ -40,10 +40,9 @@ New contacts and photos come from Home Assistant. They appear on the display wit
 | Contact photos from Home Assistant | Works |
 | Bell with the 3–4 bridge | Works on the brown test phone |
 | Firmware in this repo | Compiles; it is a cleaned-up version of the running one and has not been flashed itself |
-| Ring and display in the green phone | An earlier print of the ring fits |
-| Current ring, with room for both flex cables | Still printing, not fitted yet |
-| Heat-set inserts and final screwing | Not done yet |
-| 5 V through the original cord | Wired in the test phone, not measured yet |
+| Current ring, with room for both flex cables | Printed, and the display sits in it in the green phone |
+| Heat-set inserts and final screwing | Not checked yet |
+| 5 V through the original cord | **Not working yet**: 5.12 V at the header, but the display does not start. See [wiring](docs/wiring.md#display) |
 | "Whole house" intercom tile | Built, not tried with a real recording |
 
 ## Credits
