@@ -8,6 +8,7 @@ They bolt to the original dial bracket, so the phone itself stays unchanged on t
 | File | What |
 | --- | --- |
 | `ring_tilted.3mf` | **Print this ring.** Tilted 60° with break-away fins. |
+| `ring_tilted_small.3mf` | The same ring with fewer triangles: 7 MB instead of 18 MB, at most about 0.01 mm different. Not printed itself yet. |
 | `holder.3mf` | **Print this holder.** |
 | `ring.3mf`, `ring.step`, `holder.step` | The bare parts, to print flat or to edit |
 | `collar_gauge.*` | Quick test ring: does it fit the collar and the hole in your phone? |
