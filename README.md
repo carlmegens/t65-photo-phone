@@ -10,6 +10,9 @@ Incoming calls ring the original bell and show the caller's photo.
 
 **Start here: [the complete how-to](docs/how-to.md).**
 
+Only want to print the ring and holder? They are also
+[on Printables](https://www.printables.com/model/1977767-ptt-t65-rotary-phone-ring-for-a-round-175-touch-sc).
+
 ## How it works
 
 ![The handset is connected through the HT801 to Home Assistant, which calls phone numbers through a SIP trunk. The display tells Home Assistant over Wi-Fi who to call.](docs/images/overview.png)
