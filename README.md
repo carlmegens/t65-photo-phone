@@ -51,4 +51,6 @@ Calls run on [VoIP Stack](https://github.com/n-IA-hane/esphome-intercom) by n-IA
 `ldap_protocol.*` and `photo_http.h` in `firmware/components/` are unmodified files from that project's
 v2026.12.2 release, under the MIT licence in
 [`LICENSE-n-IA-hane`](firmware/components/LICENSE-n-IA-hane).
-The rest of this repository has no licence yet.
+
+The rest of this repository, including the 3D models and the documentation, is under the [MIT licence](LICENSE).
+The face in the before-and-after picture is a stock photo under the [Pexels licence](https://www.pexels.com/license/).
